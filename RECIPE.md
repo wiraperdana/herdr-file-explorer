@@ -12,7 +12,7 @@ A Herdr mod that replaces the shipped Files panel with one you can manage files 
 ## How it behaves
 
 - It lists the folder of the focused terminal, on that terminal's machine, like the shipped `files` mod, and refreshes on file changes and every 10 seconds.
-- Open folders are remembered per machine and root folder in `shared("file-explorer.open")`, so they stay open after switching spaces and after restarting Herdr. A remembered folder that no longer exists is forgotten quietly.
+- Open folders are remembered per space, machine and root folder in `shared("file-explorer.open")`, so each space keeps its own, after switching spaces and after restarting Herdr. A remembered folder that no longer exists is forgotten quietly.
 - Click a folder to fold it. Click a file to open it: in a `file-viewer` tab if `mods/file-viewer` exists, otherwise in the built-in read-only preview inside the panel.
 - Drag a row onto a terminal and its absolute path is typed at the cursor. Herdr's terminal drop does the pasting, so spaces are escaped as for a drop from Finder.
 - Right-click a row, or the empty space below the tree for the root folder:
