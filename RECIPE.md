@@ -23,8 +23,8 @@ A Herdr mod that replaces the shipped Files panel with one you can manage files 
 - The 🔍 button in the header opens Quick Open, like VS Code's ⌘P: a centred dialog with a name field and up to 60 results. Every typed word must appear in the path, in any order and any case; a word at the start of a name ranks first, then inside a name, then elsewhere in the path, and shorter paths win ties. ↑/↓ move, Enter opens. A file opens in the viewer and is highlighted in the tree; a folder is opened in the tree and highlighted for 2.5 s. Herdr's ⌘P stays its tab picker, so there is no shortcut.
 - Quick Open lists everything under the root once per opening, with `find`, skipping `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.next`, `dist`, `build`, `target`, `.cache` and `.Trash`. Git-ignored files are included, because a workspace can keep most of its real files ignored. The list stops at about 4 MB of names (`exec` allows 8 MiB). It works on remote machines too.
 - Delete asks first. Local items go to the macOS Trash. A remote machine has no Trash, so the dialog says the delete is permanent.
-- Hold ⌥ and drag a row onto a folder to move it there (onto a file: into that file's folder; onto empty space: into the root). Releasing outside the panel cancels. Local folders only.
-- Drop files from Finder onto a folder to copy them in. Local folders only.
+- Hold ⌥ and drag a row onto a folder to move it there (onto a file: into that file's folder; onto empty space: into the root). Releasing outside the panel cancels. Works on remote machines too.
+- Drop files from Finder onto a folder to copy them in. In a space on another machine, files from Finder are uploaded there: `tar` (without macOS metadata) streams through `hc exec -i --on <machine>` into a temp folder beside the target, then moves into place under a free name, so nothing is overwritten. A notification says when the copy starts.
 
 ## Built from
 
@@ -48,7 +48,7 @@ A Herdr mod that replaces the shipped Files panel with one you can manage files 
 - One scroller on both axes stopped updating its height when a folder opened, and a vertical scroller does not grow to its content's width, hence two scrollers and the explicit width.
 - `/usr/bin/trash` exists on macOS 15 and newer. Without it, Delete on this Mac is permanent and the dialog says so.
 - The mod is a clone, so fixes Herdr ships for `files` don't reach it. On a newer Herdr, clone `files` again and re-apply the changes above.
-- It runs programs: `sh`, `git`, `ls`, `cp`, `mv`, `mkdir`, `rm`, `test`, `open`, `/usr/bin/trash`, and `powershell` on Windows for listing. It changes files only when you choose an action or drop. No network.
+- It runs programs: `sh`, `git`, `ls`, `cp`, `mv`, `mkdir`, `rm`, `test`, `open`, `/usr/bin/trash`, `find`, `tar`, `hc`, `mktemp`, and `powershell` on Windows for listing. It changes files only when you choose an action or drop. No network.
 
 ## Done when
 
@@ -57,5 +57,5 @@ A Herdr mod that replaces the shipped Files panel with one you can manage files 
 - Long names show in full and the tree scrolls sideways; the git mark stays visible at the left.
 - Right-click → New File… creates the file, opens its folder and opens it in the viewer. Rename, Duplicate, Cut/Copy and Paste, Copy Path and Delete (to the Trash) work, and a taken name is refused with a message.
 - ⌥-drag moves a row into a folder with the outline shown; a plain drag still types the path into a terminal.
-- A file dropped from Finder onto a folder is copied there, with the outline shown while hovering.
+- A file dropped from Finder onto a folder is copied there, with the outline shown while hovering. In a remote space it lands on that machine, and a name clash gets a ` copy` name.
 - Without `mods/file-viewer`, a click opens the built-in preview.
