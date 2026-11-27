@@ -5,6 +5,7 @@ A [Herdr](https://herdr.dev) mod that turns the Files panel into a file manager,
 - drag a file or folder into a terminal to type its path,
 - right-click for New File, New Folder, Cut, Copy, Paste, Duplicate, Copy Path, Rename and Delete (to the Trash),
 - hold ⌥ and drag a row onto a folder to move it, or drop files from Finder to copy them in,
+- 🔍 Quick Open: type part of a name to find any file or folder under the root,
 - long names show in full, and the tree scrolls sideways.
 
 Clicking a file opens it in [herdr-file-viewer](https://github.com/wiraperdana/herdr-file-viewer) when that mod is installed, or in the built-in preview otherwise. Both mods come together, already arranged with Files on the left, in the [herdr-personalos](https://github.com/wiraperdana/herdr-personalos) layout.
